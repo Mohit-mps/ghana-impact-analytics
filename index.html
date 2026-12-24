@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghana Community Impact Analytics | Mohit Peddireddy</title>
+  <meta name="author" content="Mohit Peddireddy">
+  <meta name="description" content="A public-data BI portfolio project for community impact measurement and follow-up in Ghana.">
+  <style>
+    :root { color-scheme: light; --ink: #172925; --muted: #586b65; --paper: #f8f8f3; --surface: #fff; --line: #dce4df; --teal: #176c59; --teal-light: #e4f1e9; --amber: #89570d; --amber-light: #fff1d6; --gray: #54665e; --gray-light: #edf0ed; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #ca9b42; outline-offset: 3px; }
+    .shell { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
+    .masthead { background: #173b33; color: #fff; padding: 48px 0 42px; border-bottom: 5px solid #ddbc78; }
+    .masthead .shell { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #dfc68b; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(34px, 5vw, 55px); letter-spacing: -.046em; line-height: 1.03; margin: 11px 0 14px; font-weight: 720; }
+    .intro { color: #d5e7df; max-width: 620px; font-size: 16px; }
+    .byline { border-left: 1px solid #557469; padding-left: 21px; min-width: 220px; color: #d5e7df; font-size: 13px; }
+    .byline strong { display: block; color: #fff; font-size: 16px; margin-bottom: 4px; }
+    main { padding: 30px 0 40px; }
+    .section { margin-top: 30px; }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; }
+    h2 { font-size: 23px; line-height: 1.2; letter-spacing: -.025em; }
+    h3 { font-size: 17px; line-height: 1.3; letter-spacing: -.012em; }
+    .muted { color: var(--muted); }
+    .sub { font-size: 13px; color: var(--muted); }
+    .card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+    .overview { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .overview h3 { margin-bottom: 13px; }
+    .big-line { display: flex; gap: 10px; align-items: baseline; margin-bottom: 13px; }
+    .big { font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .bar { display: flex; overflow: hidden; height: 15px; border-radius: 7px; background: var(--gray-light); margin-bottom: 13px; gap: 2px; }
+    .bar > span { min-width: 0; }
+    .live-fill { background: #297a64; }
+    .ramp-fill { background: #d19c3b; }
+    .future-fill { background: #aab9af; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 19px; font-size: 13px; color: var(--muted); }
+    .legend strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+    .note { border-left: 3px solid #d3ac5a; padding: 10px 14px; margin-top: 15px; font-size: 13px; color: #44564f; background: #f5f1e5; border-radius: 0 6px 6px 0; }
+    .workbench { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 18px; }
+    .controls label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    select { border: 1px solid #bacbc2; background: #fff; padding: 9px 31px 9px 10px; border-radius: 7px; color: var(--ink); max-width: 100%; }
+    .action { margin-left: auto; color: #fff; background: var(--teal); border: 1px solid var(--teal); border-radius: 7px; padding: 9px 13px; font-size: 13px; font-weight: 650; }
+    .action:hover { background: #105445; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; min-width: 480px; }
+    th { padding: 9px 8px; border-bottom: 1px solid #bfcfc6; font-size: 11px; font-weight: 600; color: var(--muted); vertical-align: bottom; }
+    td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .row-selected { background: #f1f6f2; }
+    .row-selected td:first-child { box-shadow: inset 3px 0 #287a64; }
+    .community-button { border: 0; background: transparent; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; text-align: left; padding: 3px 1px; font-weight: 650; }
+    .community-button:hover { color: #104739; }
+    .pill { display: inline-block; line-height: 1.3; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 650; white-space: nowrap; }
+    .live { background: var(--teal-light); color: var(--teal); }
+    .ramp { background: var(--amber-light); color: var(--amber); }
+    .future { background: var(--gray-light); color: var(--gray); }
+    .result-count { font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .detail { border-top: 4px solid #297a64; }
+    .detail-top { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .detail-top h3 { font-size: 23px; }
+    .detail dl { display: grid; grid-template-columns: minmax(110px, .8fr) 1.2fr; gap: 0 12px; margin: 8px 0 17px; font-size: 13px; }
+    .detail dt, .detail dd { padding: 8px 0; border-bottom: 1px solid var(--line); margin: 0; }
+    .detail dt { color: var(--muted); }
+    .detail dd { font-weight: 550; }
+    .detail h4 { margin: 16px 0 5px; font-size: 12px; text-transform: uppercase; letter-spacing: .055em; color: var(--muted); }
+    .detail ul { padding-left: 18px; margin: 9px 0 0; font-size: 13px; }
+    .detail li + li { margin-top: 9px; }
+    .proposal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .metric { min-height: 150px; }
+    .metric h3 { margin-bottom: 8px; }
+    .metric .formula { font-size: 13px; color: var(--ink); margin-bottom: 9px; }
+    .metric .evidence { font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--line); }
+    .method { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .method h3 { margin-bottom: 8px; }
+    .method p, .method li { font-size: 13px; color: var(--muted); }
+    .method ul { padding-left: 18px; margin: 8px 0 0; }
+    .method li + li { margin-top: 6px; }
+    footer { border-top: 1px solid var(--line); padding: 21px 0 35px; font-size: 12px; color: var(--muted); }
+    footer p + p { margin-top: 7px; }
+    @media (max-width: 950px) { .workbench { grid-template-columns: minmax(0, 1fr); } .proposal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .byline { min-width: 180px; } }
+    @media (max-width: 620px) { .shell { width: calc(100% - 32px); } .masthead { padding: 28px 0; } .masthead .shell { display: block; } .byline { margin-top: 18px; } .overview, .proposal, .method { grid-template-columns: 1fr; } .card { padding: 16px; } .action { margin-left: 0; } .section-title { align-items: flex-start; flex-direction: column; } .controls label { flex: 1 1 135px; } .detail dl { grid-template-columns: 1fr 1.3fr; } }
+    @media print { body { background: #fff; font-size: 11px; } .shell { width: 100%; } .masthead { color: var(--ink); background: white; padding: 10px 0; } .intro, .byline, .eyebrow, .byline strong { color: var(--ink); } h1 { font-size: 30px; } main { padding: 12px 0; } .card { padding: 12px; break-inside: avoid; } .controls { display: none; } .workbench { grid-template-columns: 1fr; } .proposal { grid-template-columns: 1fr 1fr 1fr; } .metric { min-height: 0; } .detail { break-inside: avoid; } .table-wrap { overflow: visible; } table { min-width: 0; } .section { margin-top: 16px; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <div>
+        <div class="eyebrow">Independent portfolio project · Eastern Region, Ghana</div>
+        <h1>Community impact<br>and follow-up</h1>
+        <p class="intro">Explore the publicly reported progress of Beast Philanthropy’s Ghana initiative, see where follow-up information may be needed, and discover ways to measure lasting improvements for children and families.</p>
+      </div>
+      <div class="byline"><strong>Mohit Peddireddy</strong>Independent analytics concept<br>Public data snapshot · 23 Dec 2026</div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="section-title"><h2>Reported program status</h2><span class="sub">Community-level indicators · calculated from 11 published profiles</span></div>
+    <div class="overview">
+      <article class="card">
+        <h3>Rollout stage</h3>
+        <div class="big-line"><span class="big" id="communityCount">11</span><span class="muted">communities in scope</span></div>
+        <div class="bar" id="stageBar" role="img" aria-label="Five ongoing, four ramping up, two future communities"></div>
+        <div class="legend" id="stageLegend"></div>
+      </article>
+      <article class="card">
+        <h3>Child labor monitoring &amp; remediation (CLMRS)</h3>
+        <div class="big-line"><span class="big" id="verifiedCount">5 / 11</span><span class="muted">communities with verified monitoring</span></div>
+        <div class="bar" id="monitorBar" role="img" aria-label="Five verified, two in monitoring system, four planned"></div>
+        <div class="legend" id="monitorLegend"></div>
+      </article>
+    </div>
+    <p class="note">These are reported rollout and monitoring milestones. Individual outcomes such as changes in attendance, household income, and child labor recurrence require longitudinal partner data.</p>
+
+    <section class="section" aria-labelledby="followup-heading">
+      <div class="section-title"><h2 id="followup-heading">Community follow-up</h2><span class="sub">Select a community to inspect its published context and proposed review questions.</span></div>
+      <div class="workbench">
+        <div class="card">
+          <div class="controls">
+            <label>Rollout stage<select id="filterStage"><option value="all">All stages</option><option value="live">Ongoing</option><option value="ramp">Ramping up</option><option value="future">Future</option></select></label>
+            <label>Monitoring<select id="filterMonitor"><option value="all">All statuses</option><option value="verified">Verified</option><option value="in-system">In monitoring system</option><option value="planned">Planned</option></select></label>
+            <button class="action" id="download" type="button">Export follow-up CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Community</th><th scope="col">Stage</th><th scope="col">Approx. population</th><th scope="col">CLMRS status</th><th scope="col">Year-one milestone</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+        </div>
+        <aside class="card detail" id="detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="metrics-heading">
+      <div class="section-title"><h2 id="metrics-heading">Proposed outcome measures</h2><span class="sub">Suggested definitions for discussion with local partners</span></div>
+      <div class="proposal">
+        <article class="card metric"><h3>School attendance</h3><p class="formula">Days attended ÷ expected school days for enrolled pupils, per term.</p><p class="evidence">Aggregate school registers · compare with baseline and the same term in prior years.</p></article>
+        <article class="card metric"><h3>Meal coverage</h3><p class="formula">Meals served ÷ planned eligible student-meal days.</p><p class="evidence">Kitchen and attendance records · monthly review of missed service days.</p></article>
+        <article class="card metric"><h3>Water service reliability</h3><p class="formula">Days a water point is functional ÷ days in its reporting period.</p><p class="evidence">Local maintenance logs · monthly, with water quality evidence tracked separately.</p></article>
+        <article class="card metric"><h3>Follow-up completion</h3><p class="formula">Completed CLMRS follow-ups ÷ scheduled follow-ups for the period.</p><p class="evidence">Authorized monitoring partners · aggregated counts with defined reporting intervals.</p></article>
+        <article class="card metric"><h3>Healthcare access</h3><p class="formula">Clinic visits and completed referrals, with locally agreed catchment population.</p><p class="evidence">Aggregate clinic records · monthly, with age groups or small counts suppressed when needed.</p></article>
+        <article class="card metric"><h3>Household livelihoods</h3><p class="formula">Median change in comparable household income since baseline.</p><p class="evidence">Consented partner surveys · seasonal comparisons, documented sample size and currency.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="method-heading">
+      <div class="section-title"><h2 id="method-heading">How this could support the program</h2></div>
+      <div class="method">
+        <article class="card"><h3>Make reporting consistent</h3><p>Give each community a common set of outcome measures, dates and evidence sources. Record planned milestones and observed measures in distinct fields, with metric definitions agreed with local partners.</p><ul><li>Identify updates that are missing or overdue for review.</li><li>Record how every reported result was measured.</li><li>Keep local partners in control of sensitive case data.</li></ul></article>
+        <article class="card"><h3>Measure lasting change</h3><p>Compare communities at the same point in their rollout using confirmed start dates, while accounting for school terms and agricultural seasons. Local partners can help interpret the changes.</p><ul><li>Propose baseline, 3-, 6- and 12-month checkpoints.</li><li>Review changes in attendance, nutrition and livelihoods.</li><li>Agree practical next steps with program teams.</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="development-heading">
+      <div class="section-title"><h2 id="development-heading">How the dashboard works</h2></div>
+      <div class="method">
+        <article class="card"><h3>Current proof of concept</h3><p>The eleven public community profiles are organized into a small dataset. The website uses HTML, CSS and JavaScript to calculate the status totals, filter the community list, display details, and export a follow-up CSV.</p></article>
+        <article class="card"><h3>Potential next stage</h3><p>A pilot with program partners could establish agreed outcome measures, automated data refreshes and consistent quality checks. Over time, the concept could integrate with an existing SQL database, Power BI or Tableau environment.</p></article>
+      </div>
+    </section>
+
+  </main>
+  <footer class="shell">
+    <p><strong>Data and scope</strong> · Independent portfolio concept using aggregate public information. Approximate community population figures are contextual estimates. Program status reflects the cited publication. Review questions and metric definitions are proposals for partner validation.</p>
+    <p>Sources · <a href="https://www.beastphilanthropy.org/our-work/ghana-child-labor" target="_blank" rel="noopener noreferrer">Beast Philanthropy — Ghana initiative</a> · <a href="https://www.rockefellerfoundation.org/news/beast-philanthropy-rockefeller-foundation-partner-nutritious-sustainable-school-meals-ghana-kenya/" target="_blank" rel="noopener noreferrer">Rockefeller Foundation — school meal partnership (17 Sep 2026)</a></p>
+  </footer>
+  <script>
+    const communities = [
+      { id: 1, stage: 'live', population: '4,600', monitor: 'verified', milestone: 'Sep 2026', education: 'School rehabilitation and staff housing', food: 'Meal service reported active', water: 'Water point and sanitation improvements' },
+      { id: 2, stage: 'live', population: '1,843', monitor: 'verified', milestone: 'Sep 2026', education: 'School rehabilitation', food: 'Meal service and poultry support', water: 'Water point and sanitation improvements' },
+      { id: 3, stage: 'live', population: '1,060', monitor: 'verified', milestone: 'Sep 2026', education: 'School rehabilitation and staff housing', food: 'Meal service reported active', water: 'Water point and sanitation improvements' },
+      { id: 4, stage: 'live', population: '1,650', monitor: 'verified', milestone: 'Sep 2026', education: 'School rehabilitation', food: 'Meal service reported active', water: 'Water point and sanitation improvements' },
+      { id: 5, stage: 'live', population: '890', monitor: 'verified', milestone: 'Sep 2026', education: 'School rehabilitation', food: 'Meal service reported active', water: 'Water point and sanitation improvements' },
+      { id: 6, stage: 'ramp', population: '457', monitor: 'in-system', milestone: 'Sep 2027', education: 'School renovation and classroom expansion planned', food: 'Meals active; kitchen planned', water: 'Water point and sanitation planned' },
+      { id: 7, stage: 'ramp', population: '2,912', monitor: 'in-system', milestone: 'Sep 2027', education: 'School supplies planned', food: 'Meals active; kitchen planned', water: 'Improved water system planned' },
+      { id: 8, stage: 'ramp', population: '1,830', monitor: 'planned', milestone: 'Sep 2027', education: 'Additional school construction and renovation planned', food: 'Kitchen and expanded feeding planned', water: 'Water point and sanitation planned' },
+      { id: 9, stage: 'ramp', population: '596', monitor: 'planned', milestone: 'Sep 2027', education: 'School renovation planned', food: 'Kitchen and expanded feeding planned', water: 'Sanitation improvements planned' },
+      { id: 10, stage: 'future', population: '500–800', monitor: 'planned', milestone: 'Sep 2028*', education: 'Children travel to another village for school; bicycle and supply support planned', food: 'Future program planned', water: 'Future program planned' },
+      { id: 11, stage: 'future', population: '583', monitor: 'planned', milestone: 'Sep 2028*', education: 'Children travel to another village for school; bicycle and supply support planned', food: 'Future program planned', water: 'Future program planned' }
+    ];
+
+    const stageLabels = { live: 'Ongoing', ramp: 'Ramping up', future: 'Future' };
+    const monitorLabels = { verified: 'Verified', 'in-system': 'In system', planned: 'Planned' };
+    const monitorColors = { verified: 'live', 'in-system': 'ramp', planned: 'future' };
+    const chartColors = ['live-fill', 'ramp-fill', 'future-fill'];
+    const stageReviews = {
+      live: ['Request comparable school attendance and meal coverage observations since rollout.', 'Confirm the most recent water functionality checks and scheduled CLMRS follow-ups.', 'Agree the next review period with the local team and record the supporting evidence.'],
+      ramp: ['Confirm baseline measures, rollout dates and the planned education, water and meal milestones.', 'Ask local partners to identify reporting owners and agree the first comparable follow-up period.'],
+      future: ['Confirm household and school-access baseline estimates with local stakeholders.', 'Agree a feasible rollout date and evidence plan when the community enters the program.']
+    };
+
+    function reviewsFor(community) {
+      const reviews = [...stageReviews[community.stage]];
+      if (community.monitor === 'in-system') reviews.push('Confirm whether monitoring records and follow-up schedules are ready for partner verification.');
+      if (community.monitor === 'planned') reviews.push('Confirm planned monitoring onboarding and the appropriate aggregate reporting approach.');
+      return reviews;
+    }
+
+    function renderDistribution(barId, legendId, keys, labels, field) {
+      const bar = document.getElementById(barId);
+      const legend = document.getElementById(legendId);
+      keys.forEach((key, index) => {
+        const count = communities.filter(community => community[field] === key).length;
+        const segment = document.createElement('span');
+        segment.className = chartColors[index];
+        segment.style.flex = String(count);
+        bar.append(segment);
+        const item = document.createElement('span');
+        item.innerHTML = `<i class="${chartColors[index]}"></i><strong>${count}</strong> ${labels[key]}`;
+        legend.append(item);
+      });
+    }
+
+    const stageFilter = document.getElementById('filterStage');
+    const monitorFilter = document.getElementById('filterMonitor');
+    const rows = document.getElementById('rows');
+    const detail = document.getElementById('detail');
+    const count = document.getElementById('resultCount');
+    let selectedId = communities[0].id;
+
+    function filteredCommunities() {
+      return communities.filter(community => (stageFilter.value === 'all' || community.stage === stageFilter.value) &&
+        (monitorFilter.value === 'all' || community.monitor === monitorFilter.value));
+    }
+
+    function pill(label, color) {
+      return `<span class="pill ${color}">${label}</span>`;
+    }
+
+    function renderDetail(community) {
+      if (!community) {
+        detail.innerHTML = '<h3>No matching communities</h3><p class="muted">Change a filter to inspect a published community profile.</p>';
+        return;
+      }
+      const milestone = community.stage === 'future' ? 'Sep 2028 (indicative)' : community.milestone;
+      detail.innerHTML = `
+        <div class="detail-top"><div><p class="sub">Public profile</p><h3>Community ${community.id}</h3></div>${pill(stageLabels[community.stage], community.stage)}</div>
+        <dl><dt>Population estimate</dt><dd>${community.population}</dd><dt>Monitoring</dt><dd>${monitorLabels[community.monitor]}</dd><dt>Year-one milestone</dt><dd>${milestone}</dd><dt>Education</dt><dd>${community.education}</dd><dt>Food security</dt><dd>${community.food}</dd><dt>Water &amp; sanitation</dt><dd>${community.water}</dd></dl>
+        <h4>Suggested partner review</h4><ul>${reviewsFor(community).map(question => `<li>${question}</li>`).join('')}</ul>`;
+    }
+
+    function renderTable() {
+      const filtered = filteredCommunities();
+      if (!filtered.some(community => community.id === selectedId)) selectedId = filtered[0]?.id ?? null;
+      rows.replaceChildren();
+      for (const community of filtered) {
+        const row = document.createElement('tr');
+        const selected = selectedId === community.id;
+        if (selected) row.classList.add('row-selected');
+        row.innerHTML = `<td><button class="community-button" type="button" data-id="${community.id}" aria-pressed="${selected}">Community ${community.id}</button></td>
+          <td>${pill(stageLabels[community.stage], community.stage)}</td><td>${community.population}</td>
+          <td>${pill(monitorLabels[community.monitor], monitorColors[community.monitor])}</td><td>${community.milestone}</td>`;
+        rows.append(row);
+      }
+      if (filtered.length === 0) rows.innerHTML = '<tr><td colspan="5">No communities match the selected filters.</td></tr>';
+      count.textContent = `${filtered.length} of ${communities.length} communities shown. * Future milestones are indicative.`;
+      document.getElementById('download').disabled = filtered.length === 0;
+      renderDetail(filtered.find(community => community.id === selectedId));
+    }
+
+    function csvCell(value) { return `"${String(value).replaceAll('"', '""')}"`; }
+
+    function exportCsv() {
+      const header = ['Community', 'Rollout stage', 'Approximate population', 'CLMRS status', 'Year-one milestone', 'Education context', 'Food context', 'Water context', 'Proposed partner review', 'Source'];
+      const data = filteredCommunities().map(community => [community.id, stageLabels[community.stage], community.population, monitorLabels[community.monitor], community.milestone, community.education, community.food, community.water, reviewsFor(community).join(' | '), 'https://www.beastphilanthropy.org/our-work/ghana-child-labor']);
+      const csv = [header, ...data].map(row => row.map(csvCell).join(',')).join('\r\n');
+      const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ghana-community-follow-up.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    stageFilter.addEventListener('change', renderTable);
+    monitorFilter.addEventListener('change', renderTable);
+    rows.addEventListener('click', event => {
+      const button = event.target.closest('button[data-id]');
+      if (!button) return;
+      selectedId = Number(button.dataset.id);
+      renderTable();
+      rows.querySelector(`button[data-id="${selectedId}"]`)?.focus();
+    });
+    document.getElementById('download').addEventListener('click', exportCsv);
+    document.getElementById('communityCount').textContent = communities.length;
+    document.getElementById('verifiedCount').textContent = `${communities.filter(community => community.monitor === 'verified').length} / ${communities.length}`;
+    renderDistribution('stageBar', 'stageLegend', ['live', 'ramp', 'future'], stageLabels, 'stage');
+    renderDistribution('monitorBar', 'monitorLegend', ['verified', 'in-system', 'planned'], monitorLabels, 'monitor');
+    renderTable();
+  </script>
+</body>
+</html>
